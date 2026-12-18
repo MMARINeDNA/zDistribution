@@ -56,6 +56,7 @@ plot_grid(plots,
       width = 0.7, height = 1),
   ncol = 1, rel_heights = c(1, 0.18))
 
+ggsave("Figures/Figure 1.png", width = 8, height = 6, bg = "white", dpi = 600)
 ```
 
 #### Question 1: How does observation error affect POD of cetacean DNA?
@@ -74,6 +75,8 @@ Given our posterior estimates of POD by primer and number of freeze/thaw cycles,
 
  pdetect_primer | Q2_TechRepsXPrimer | ppdetect
 
+ ggsave("Figures/Figure 2.png", width = 10, height = 4, bg = "white", dpi = 600)
+ 
 ```
 
 ### Question 2: Does species-specific detection rate vary with depth?
@@ -110,19 +113,20 @@ Among the delphinids, species-specific trends in detection rate generally reflec
 
 ```{r}
 #| label: fig-H1POD-species
-#| fig-cap: "Species-specific detection rate predictions across all depths sampled in this study. Solid line shows posterior predicted detection rates; shaded regions show 95%, 75%, and 50% confidence band. Dashed line shows relative time at depth, rescaled to the range of predicted detection rates for comparison of shape only. Plots are colored by broad taxonomic category as described in Table 1. The grey rug plot at the bottom shows sampled depths, and the colored rug plot at the top shows the depths of positive detections for each species."
+#| fig-cap: "Species-specific detection rate predictions across all depths sampled in this study. Solid line shows posterior predicted detection rates; shaded regions show 95%, 75%, and 50% confidence band. Dashed line shows relative time at depth, rescaled to the range of predicted detection rates for comparison of shape only. Plots are colored by broad taxonomic category as described in Table 1. The grey rug plot at the bottom shows sampled depths and the colored rug plot at the top shows the depths of positive detections for each species."
 #| fig-width: 10
 #| fig-height: 6
 
 m1.2POD
 
+ggsave("Figures/Figure 3.png", width = 8, height = 5, bg = "white", dpi = 600)
 ```
 
-Models stratifying detections by taxonomic family and preferred prey category both had higher AIC values than the model stratified by species (AIC = `r round(filter(modelAIC, model == "m1.2a")$AIC, digits = 0)` and `r round(filter(modelAIC, model == "m1.2b")$AIC, digits = 0)`, respectively), but still had significant terms for family and depth-by-family interactions (taxonomic model) and for prey type and depth-by-prey type interactions (prey type model). Predicted detection rate curves for each model illustrate varying trends in detection rate with depth across strata (@fig-H1POD-family-prey). Similar to the model stratified by species, we did not make predictions for families with fewer than 10 detections using the taxonomic model, which excluded the Balaenidae (bowhead whale family).
+Models stratifying detections by taxonomic family and preferred prey category both had higher AIC values than the model stratified by species (AIC = `r round(filter(modelAIC, model == "m1.2a")$AIC, digits = 0)` and `r round(filter(modelAIC, model == "m1.2b")$AIC, digits = 0)`, respectively), but still had significant terms for family and depth-by-family interactions (taxonomic model) and for prey preference and depth-by-prey preference interactions (prey type model). Predicted detection rate curves for each model illustrate varying trends in detection rate with depth across strata (@fig-H1POD-family-prey). Similar to the model stratified by species, we did not make predictions for families with fewer than 10 detections using the taxonomic model, which excluded the Balaenidae (bowhead whale family).
 
 ```{r}
 #| label: fig-H1POD-family-prey
-#| fig-cap: "Left: Detection rate by depth for species stratified by taxonomic family. Right: Detection rate by depth for species stratified based on broad prey categories. In both, the grey rug plot at the bottom shows sampled depths, and the colored rug plot at the top shows the depths of positive detections in each family or prey category."
+#| fig-cap: "Left: Detection rate by depth for species stratified by taxonomic family. Right: Detection rate by depth for species stratified based on prey preference categories. In both, the grey rug plot at the bottom shows sampled depths and the colored rug plot at the top shows the depths of positive detections in each family or prey category."
 #| fig-width: 10
 #| fig-height: 6
 
@@ -136,6 +140,7 @@ m1.2bPOD_bordered <- patchwork::wrap_elements(m1.2bPOD) +
   plot_layout(widths = c(3, 1), axis_titles = "collect") +
   theme(legend.position = "bottom")
 
+ggsave("Figures/Figure 4.png", width = 8, height = 5, bg = "white", dpi = 600)
 ```
 
 #### Question 3: Does depth variability in detection rate vary spatially?
@@ -156,6 +161,8 @@ For humpback whales, there were two disparate peaks that maximized detection rat
 
 depth_max_detect_grid
 
+ggsave("Figures/Figure 5.png", width = 6, height = 15, bg = "white", dpi = 600)
+
 ```
 
 While our model predicting detection rate across depth and predicted species' density did not perform as well as our $xyz$ model, the model included significant terms for the effect of predicted density on detection rate in two of the three species included in this section: Pacific white-sided dolphins and humpback whales. For both of these species, the predicted detection rate increased with predicted species' density (@fig-H3POD_D). There was no relationship between predicted species' density and predicted detection rate for northern giant bottlenose whales within the ranges of predicted species' densities that were included in our study area (0 - 0.017).
@@ -167,5 +174,7 @@ While our model predicting detection rate across depth and predicted species' de
 #| fig-height: 5
 
 Dmarg_plot
+
+ggsave("Figures/Figure 6.png", width = 8, height = 4, bg = "white", dpi = 600)
 
 ```

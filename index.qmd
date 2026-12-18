@@ -162,6 +162,8 @@ Table S1. Sample metadata.
 
 Table S2. Mathematical notation for all variables included in the occupancy model and GAM framework in this study.
 
+Table S3. Complete model performance metrics for the best fit model from Q2 and Q3, including all TSS threshold values and 10 AUC trials. 
+
 ```{r}
 #| label: fig-S1-null
 #| fig-cap: "Supplemental Figure S1. Q2 null hypothesis plot."
