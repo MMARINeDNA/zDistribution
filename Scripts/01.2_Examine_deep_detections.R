@@ -105,49 +105,49 @@ basemap(limits = c(min(deepDetect_noFall$lon)-0.25,
 
 #### Get shark data-------------------------------------------------------------
 
-all_detect_data_long <- all_detect_data %>% 
-  pivot_longer(cols = -BestTaxon, names_to = "Sample_name", values_to = "nReads") %>% 
-  filter(nReads > 1) %>% 
-  left_join(tax_data, by = c("BestTaxon" = "BestTaxon"))
-
-shark_detect <- all_detect_data_long %>% 
-  filter(Class == "Chondrichthyes") %>% 
-  separate(Sample_name, into = c("Plate", "primer", "pop", "sample_no", "dilution", "techRep"), sep = "\\.") %>% 
-  separate(techRep, into = c("techRep", NA), sep = "_") %>% 
-  unite(col = "Sample_name", primer:techRep, sep = "-") %>% 
-  filter(BestTaxon %in% c("Carcharodon carcharias", "Galeocerdo cuvier", 
-                          "Carcharhinus obscurus", "Carcharhinus leucas",
-                          "Isurus oxyrinchus", "Prionace glauca")) %>% 
-  separate(Sample_name, into = c("primer", "pop", "sample_no","dilution", "techRep"), sep = "-") %>% 
-  unite("SampleID", pop:sample_no, sep = "-") %>% 
-  distinct(SampleID, BestTaxon)
-
-#### sharks with deep detections -----------------------------------------------
-
-shark_prey <- deepDetect_noFall %>% 
-  separate(Sample_name, into = c("primer", "pop", "sample_no","dilution", "techRep"), sep = "-") %>% 
-  unite("SampleID", pop:sample_no, sep = "-") %>% 
-  left_join(shark_detect, by = "SampleID") %>% 
-  filter(!(is.na(BestTaxon.y))) %>% 
-  filter(Broad_taxa != "Beaked whale") %>% 
-  left_join(metadata, by = c("SampleID" = "sampleID"))
-
-basemap(limits = c(min(deepDetect_noFall$lon)-0.25,
-                   max(deepDetect_noFall$lon)+0.25,
-                   min(deepDetect_noFall$lat)-0.25,
-                   max(deepDetect_noFall$lat)+0.25),
-        bathy.style = "rcb", crs = 4236,
-        rotate = FALSE) +
-  ggspatial::geom_spatial_point(data = deepDetect_noFall, 
-                                aes(x = lon, y = lat, color = BestTaxon),
-                                size = 4, alpha = 0.8, fill = "transparent") +
-  ggspatial::geom_spatial_point(data = shark_prey, 
-                                aes(x = lon.x, y = lat.x),
-                                size = 4, alpha = 0.8, color = "red", fill = "transparent") +
-  guides(fill = "none") +
-  scale_color_manual(values = c(pnw_palette("Sunset",12, type = "continuous"))) +
-  theme(legend.key = element_blank()) +
-  theme_minimal() 
+# all_detect_data_long <- all_detect_data %>% 
+#   pivot_longer(cols = -BestTaxon, names_to = "Sample_name", values_to = "nReads") %>% 
+#   filter(nReads > 1) %>% 
+#   left_join(tax_data, by = c("BestTaxon" = "BestTaxon"))
+# 
+# shark_detect <- all_detect_data_long %>% 
+#   filter(Class == "Chondrichthyes") %>% 
+#   separate(Sample_name, into = c("Plate", "primer", "pop", "sample_no", "dilution", "techRep"), sep = "\\.") %>% 
+#   separate(techRep, into = c("techRep", NA), sep = "_") %>% 
+#   unite(col = "Sample_name", primer:techRep, sep = "-") %>% 
+#   filter(BestTaxon %in% c("Carcharodon carcharias", "Galeocerdo cuvier", 
+#                           "Carcharhinus obscurus", "Carcharhinus leucas",
+#                           "Isurus oxyrinchus", "Prionace glauca")) %>% 
+#   separate(Sample_name, into = c("primer", "pop", "sample_no","dilution", "techRep"), sep = "-") %>% 
+#   unite("SampleID", pop:sample_no, sep = "-") %>% 
+#   distinct(SampleID, BestTaxon)
+# 
+# #### sharks with deep detections -----------------------------------------------
+# 
+# shark_prey <- deepDetect_noFall %>% 
+#   separate(Sample_name, into = c("primer", "pop", "sample_no","dilution", "techRep"), sep = "-") %>% 
+#   unite("SampleID", pop:sample_no, sep = "-") %>% 
+#   left_join(shark_detect, by = "SampleID") %>% 
+#   filter(!(is.na(BestTaxon.y))) %>% 
+#   filter(Broad_taxa != "Beaked whale") %>% 
+#   left_join(metadata, by = c("SampleID" = "sampleID"))
+# 
+# basemap(limits = c(min(deepDetect_noFall$lon)-0.25,
+#                    max(deepDetect_noFall$lon)+0.25,
+#                    min(deepDetect_noFall$lat)-0.25,
+#                    max(deepDetect_noFall$lat)+0.25),
+#         bathy.style = "rcb", crs = 4236,
+#         rotate = FALSE) +
+#   ggspatial::geom_spatial_point(data = deepDetect_noFall, 
+#                                 aes(x = lon, y = lat, color = BestTaxon),
+#                                 size = 4, alpha = 0.8, fill = "transparent") +
+#   ggspatial::geom_spatial_point(data = shark_prey, 
+#                                 aes(x = lon.x, y = lat.x),
+#                                 size = 4, alpha = 0.8, color = "red", fill = "transparent") +
+#   guides(fill = "none") +
+#   scale_color_manual(values = c(pnw_palette("Sunset",12, type = "continuous"))) +
+#   theme(legend.key = element_blank()) +
+#   theme_minimal() 
 
 #### Filter out likely whalefalls from full species x station df ---------------
 

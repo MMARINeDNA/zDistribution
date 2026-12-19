@@ -218,11 +218,6 @@ m1.2aPOD <- ggplot(m1.2a_sePreds, aes(x = depth, color = Broad_taxa, fill = Broa
   scale_color_manual(values = c(pnw_palette("Cascades",5, type = "continuous")[4:5],
                                 pnw_palette("Sunset",1, type = "continuous"))) +
   facet_wrap(~Family, scales = "free_y") +
-  facet_wrap(~Family, scales = "free_y", labeller = as_labeller(c("Bony Fishes" = "Bony fihes",
-      "Zooplankton" = "Zooplankton & Forage fishes",
-      "Cephalopods" = "Cephalopods"
-    ))
-  ) +
   geom_rug(data = filter(detect_data_clean, BestTaxon %in% (detect_per_species_clean %>% 
                                                         filter(nDetect >= 10) %>% 
                                                         pull(BestTaxon)))%>%
@@ -263,7 +258,9 @@ m1.2bPOD <- ggplot(m1.2b_sePreds, aes(x = depth, color = Prey.family, fill = Pre
   scale_color_manual(values = c(pnw_palette("Mushroom",5, type = "continuous")[c(1,3,4)])) +
   #guides(color = "none", fill = "none") +
   facet_wrap(~Prey.family, scales = "free_y", ncol = 1,
-             labeller = as_labeller(c(fish = "Bony Fishes", invert = "Zooplankton", squid = "Cephalopods"))) +
+             labeller = as_labeller(c(fish = "Bony fishes", 
+                                      invert = "Zooplankton & Forage fishes", 
+                                      squid = "Cephalopods"))) +
   geom_rug(data = detect_data_clean %>%
              mutate(depth_jittered = depth + runif(n(), -5, 30)), 
               aes(x=depth_jittered), color = "grey70")+
